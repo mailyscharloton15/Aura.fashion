@@ -1,0 +1,1519 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Fashion Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Helvetica+Neue:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #080808;
+    --deep: #0e0e10;
+    --surface: #141416;
+    --raised: #1a1a1e;
+    --border: rgba(255,255,255,0.06);
+    --border-active: rgba(255,255,255,0.14);
+    --gold: #c9a96e;
+    --gold-dim: rgba(201,169,110,0.15);
+    --gold-glow: rgba(201,169,110,0.4);
+    --cream: #f5f0e8;
+    --muted: rgba(245,240,232,0.35);
+    --subtle: rgba(245,240,232,0.15);
+    --accent-teal: #4ecdc4;
+    --accent-rose: #e8a0a0;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --sidebar-w: 220px;
+    --header-h: 60px;
+  }
+
+  html { font-size: 14px; }
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* LAYOUT */
+  .app { display: flex; min-height: 100vh; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--deep);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    z-index: 100;
+    padding: 0;
+  }
+
+  .logo {
+    padding: 28px 24px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo-mark {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .logo-sub {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+  }
+
+  .nav { flex: 1; padding: 20px 0; }
+  .nav-section-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--subtle);
+    text-transform: uppercase;
+    padding: 0 24px;
+    margin-bottom: 8px;
+    margin-top: 16px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+    position: relative;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.03); }
+  .nav-item.active {
+    border-left-color: var(--gold);
+    background: var(--gold-dim);
+  }
+  .nav-item.active .nav-label { color: var(--gold); }
+  .nav-icon {
+    width: 16px;
+    height: 16px;
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+  .nav-item.active .nav-icon { opacity: 1; }
+  .nav-label {
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .nav-badge {
+    margin-left: auto;
+    background: var(--gold);
+    color: var(--black);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-weight: 400;
+  }
+
+  .sidebar-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .user-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .avatar {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--gold), #8b6914);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+  .user-info {}
+  .user-name { font-size: 11px; font-weight: 400; color: var(--cream); }
+  .user-role { font-size: 9px; color: var(--muted); font-family: var(--font-mono); letter-spacing: 0.1em; }
+
+  /* MAIN */
+  .main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    height: var(--header-h);
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    flex: 1;
+  }
+  .header-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent-teal);
+    box-shadow: 0 0 8px var(--accent-teal);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border-active);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+  .btn-primary {
+    background: var(--gold);
+    border: none;
+    color: var(--black);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 400;
+  }
+  .btn-primary:hover { background: #d4b47e; box-shadow: 0 0 20px var(--gold-glow); }
+
+  /* CONTENT */
+  .content { flex: 1; padding: 32px; overflow-y: auto; }
+
+  /* MODULE PANELS */
+  .module { display: none; animation: fadeIn 0.35s ease; }
+  .module.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* DASHBOARD / HOME */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .kpi-card:hover::before { opacity: 1; }
+  .kpi-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .kpi-value {
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+  }
+  .kpi-delta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    margin-top: 6px;
+    color: var(--accent-teal);
+  }
+  .kpi-delta.neg { color: var(--accent-rose); }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    position: relative;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+  }
+  .card-tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 3px 8px;
+  }
+
+  /* TREND GRID */
+  .trend-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .trend-item {
+    aspect-ratio: 3/4;
+    background: var(--raised);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .trend-item:hover { transform: scale(1.02); }
+  .trend-bg {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+  }
+  .trend-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    padding: 16px 10px 10px;
+  }
+  .trend-tag {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .trend-score {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  /* MINI CHART */
+  .mini-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 60px;
+    padding: 8px 0;
+  }
+  .bar {
+    flex: 1;
+    background: var(--raised);
+    border-radius: 1px;
+    position: relative;
+    transition: height 0.5s ease, background 0.2s;
+    min-height: 4px;
+  }
+  .bar:hover { background: var(--gold-dim); }
+  .bar.highlight { background: linear-gradient(to top, var(--gold), rgba(201,169,110,0.5)); }
+
+  /* ACTIVITY FEED */
+  .activity-list { display: flex; flex-direction: column; gap: 0; }
+  .activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .activity-text { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .activity-text strong { color: var(--cream); font-weight: 400; }
+  .activity-time { font-family: var(--font-mono); font-size: 9px; color: var(--subtle); margin-top: 3px; }
+
+  /* MODULE: TREND TO DESIGN */
+  .prompt-builder {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .prompt-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .prompt-display {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--cream);
+    line-height: 1.7;
+    min-height: 72px;
+    padding: 16px;
+    background: var(--black);
+    border: 1px solid var(--border-active);
+    position: relative;
+  }
+  .prompt-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 14px;
+    background: var(--gold);
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  .slider-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .slider-group label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 1px;
+    background: var(--border-active);
+    outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .slider-val {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gold);
+    margin-top: 4px;
+    text-align: right;
+  }
+
+  .source-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .source-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 5px 12px;
+    border: 1px solid var(--border-active);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .source-tag.on { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+  /* MOODBOARD GRID */
+  .moodboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 20px;
+  }
+  .mood-cell {
+    aspect-ratio: 1;
+    background: var(--raised);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .mood-cell:hover { border: 1px solid var(--gold); }
+  .mood-cell:hover .mood-gen { opacity: 1; }
+  .mood-gen {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    opacity: 0;
+    transition: opacity 0.2s;
+    text-transform: uppercase;
+  }
+
+  /* INVENTORY MODULE */
+  .prediction-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .size-cell {
+    background: var(--surface);
+    padding: 18px 12px;
+    text-align: center;
+  }
+  .size-label {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--gold);
+  }
+  .size-volume {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--cream);
+    margin: 4px 0;
+  }
+  .size-trend {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--accent-teal);
+    letter-spacing: 0.1em;
+  }
+
+  .eco-gauge {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 0;
+  }
+  .gauge-ring {
+    width: 80px; height: 80px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .gauge-ring svg { transform: rotate(-90deg); }
+  .gauge-track { fill: none; stroke: var(--raised); stroke-width: 6; }
+  .gauge-fill { fill: none; stroke: var(--accent-teal); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+  .gauge-val {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--cream);
+  }
+  .eco-metrics { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .eco-row { display: flex; align-items: center; gap: 10px; }
+  .eco-bar-track { flex: 1; height: 2px; background: var(--raised); }
+  .eco-bar-fill { height: 100%; background: var(--accent-teal); transition: width 1s ease; }
+  .eco-name { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); width: 80px; }
+  .eco-pct { font-family: var(--font-mono); font-size: 10px; color: var(--accent-teal); width: 36px; text-align: right; }
+
+  /* VIRTUAL STUDIO */
+  .studio-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .upload-zone {
+    border: 1px dashed var(--border-active);
+    aspect-ratio: 3/4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: center;
+    padding: 20px;
+  }
+  .upload-zone:hover { border-color: var(--gold); background: var(--gold-dim); }
+  .upload-icon { font-size: 36px; opacity: 0.5; }
+  .upload-text {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  .mannequin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .mannequin-card {
+    background: var(--raised);
+    aspect-ratio: 2/3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    padding: 8px;
+    gap: 6px;
+  }
+  .mannequin-card:hover { border-color: var(--gold); background: var(--gold-dim); }
+  .mannequin-card.selected { border-color: var(--gold); background: var(--gold-dim); }
+  .mannequin-fig { font-size: 36px; line-height: 1; }
+  .mannequin-label { font-family: var(--font-mono); font-size: 8px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); text-align: center; }
+
+  .result-area {
+    background: var(--raised);
+    aspect-ratio: 2/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    opacity: 0.4;
+  }
+  .result-icon { font-size: 48px; }
+  .result-text { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--muted); text-align: center; }
+  .loading-ring {
+    display: none;
+    width: 40px; height: 40px;
+    border: 2px solid var(--border-active);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* SALES CONCIERGE */
+  .chat-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    height: 460px;
+    display: flex;
+    flex-direction: column;
+  }
+  .chat-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .concierge-avatar {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--gold), #5a4010);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .concierge-info {}
+  .concierge-name { font-size: 13px; color: var(--cream); font-weight: 300; }
+  .concierge-status { font-family: var(--font-mono); font-size: 9px; color: var(--accent-teal); letter-spacing: 0.1em; }
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .msg { display: flex; gap: 10px; align-items: flex-start; }
+  .msg.user { flex-direction: row-reverse; }
+  .msg-bubble {
+    max-width: 70%;
+    padding: 12px 16px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--cream);
+    background: var(--raised);
+    border: 1px solid var(--border);
+  }
+  .msg.user .msg-bubble { background: var(--gold-dim); border-color: var(--gold); }
+  .msg-avatar {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--raised);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .chat-input-row {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+  }
+  .chat-input {
+    flex: 1;
+    background: var(--black);
+    border: 1px solid var(--border-active);
+    color: var(--cream);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 300;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: var(--gold); }
+  .chat-input::placeholder { color: var(--subtle); }
+
+  /* STATS SIDE */
+  .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-key { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: 0.1em; }
+  .stat-val { font-family: var(--font-serif); font-size: 20px; color: var(--cream); font-weight: 300; }
+  .stat-val.gold { color: var(--gold); }
+
+  /* DIVIDER */
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* USER FLOW TIMELINE */
+  .flow-steps {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 130px;
+    position: relative;
+  }
+  .flow-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), var(--border));
+  }
+  .flow-circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--raised);
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gold);
+    position: relative;
+    z-index: 2;
+    background: var(--surface);
+  }
+  .flow-label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 8px;
+    padding: 0 8px;
+    line-height: 1.4;
+  }
+  .flow-time {
+    font-family: var(--font-serif);
+    font-size: 11px;
+    color: var(--gold);
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  /* NOTIFICATIONS */
+  .notif-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    position: absolute;
+    top: 8px; right: 20px;
+  }
+
+  /* TECH STACK */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .stack-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .stack-icon { font-size: 22px; }
+  .stack-name { font-size: 12px; font-weight: 400; color: var(--cream); }
+  .stack-desc { font-family: var(--font-mono); font-size: 9px; color: var(--muted); margin-top: 2px; letter-spacing: 0.05em; }
+
+  /* RESPONSIVE ADJUSTMENTS */
+  @media (max-width: 1200px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .moodboard { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="logo">
+      <span class="logo-mark">Aura</span>
+      <span class="logo-sub">Fashion Suite · v2.4</span>
+    </div>
+    <div class="nav">
+      <div class="nav-section-label">Vue globale</div>
+      <div class="nav-item active" onclick="switchModule('dashboard', this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/>
+          <rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/>
+        </svg>
+        <span class="nav-label">Dashboard</span>
+        <span class="nav-badge">3</span>
+      </div>
+
+      <div class="nav-section-label">Modules IA</div>
+      <div class="nav-item" onclick="switchModule('trend', this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+          <polyline points="1,12 5,7 9,9 15,3"/>
+          <circle cx="5" cy="7" r="1.5" fill="currentColor"/><circle cx="9" cy="9" r="1.5" fill="currentColor"/>
+        </svg>
+        <span class="nav-label">Trend-to-Design</span>
+      </div>
+      <div class="nav-item" onclick="switchModule('inventory', this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="2" y="3" width="12" height="10" rx="1"/>
+          <line x1="5" y1="6" x2="11" y2="6"/><line x1="5" y1="9" x2="9" y2="9"/>
+        </svg>
+        <span class="nav-label">Smart Inventory</span>
+      </div>
+      <div class="nav-item" onclick="switchModule('studio', this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="8" cy="5" r="2.5"/><path d="M3 15 Q3 10 8 10 Q13 10 13 15"/>
+        </svg>
+        <span class="nav-label">Virtual Studio</span>
+      </div>
+      <div class="nav-item" onclick="switchModule('concierge', this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M2 3 Q2 1 4 1 H12 Q14 1 14 3 V9 Q14 11 12 11 H9 L6 14 L6 11 H4 Q2 11 2 9 Z"/>
+        </svg>
+        <span class="nav-label">Sales Concierge</span>
+        <span class="nav-badge">7</span>
+      </div>
+
+      <div class="nav-section-label">Stratégie</div>
+      <div class="nav-item" onclick="switchModule('userflow', this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="3" cy="8" r="2"/><circle cx="13" cy="8" r="2"/>
+          <line x1="5" y1="8" x2="11" y2="8"/>
+        </svg>
+        <span class="nav-label">User Flow</span>
+      </div>
+      <div class="nav-item" onclick="switchModule('tech', this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+          <polyline points="4,5 1,8 4,11"/><polyline points="12,5 15,8 12,11"/>
+          <line x1="9" y1="2" x2="7" y2="14"/>
+        </svg>
+        <span class="nav-label">Stack Technique</span>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="avatar">S</div>
+        <div class="user-info">
+          <div class="user-name">Sophie Laurent</div>
+          <div class="user-role">Chef de Produit</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="header">
+      <div class="header-title" id="headerTitle">Vue d'ensemble</div>
+      <div class="header-status">
+        <div class="status-dot"></div>
+        <span>IA connectée · Sync en temps réel</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost" onclick="showNotif()">Alertes</button>
+        <button class="btn-primary" onclick="switchModule('trend', document.querySelector('.nav-item:nth-child(5)'))">+ Nouvelle collection</button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="module active" id="mod-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Collections actives</div>
+            <div class="kpi-value">12</div>
+            <div class="kpi-delta">↑ +3 ce mois</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Surproduction évitée</div>
+            <div class="kpi-value">0<span style="font-size:18px">%</span></div>
+            <div class="kpi-delta">↑ Objectif atteint</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Taux de retour</div>
+            <div class="kpi-value">8<span style="font-size:18px">%</span></div>
+            <div class="kpi-delta" style="color:var(--accent-teal)">↓ −42% vs. avant</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Temps moyen lancement</div>
+            <div class="kpi-value">10<span style="font-size:18px">min</span></div>
+            <div class="kpi-delta">↓ −94% de délai</div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Tendances actives</span>
+              <span class="card-tag">Live · TikTok + IG</span>
+            </div>
+            <div class="trend-grid">
+              <div class="trend-item"><div class="trend-bg">🌿</div><div class="trend-overlay"><div class="trend-tag">Botaniq</div><div class="trend-score">94.2</div></div></div>
+              <div class="trend-item"><div class="trend-bg">🤍</div><div class="trend-overlay"><div class="trend-tag">Quiet Lux</div><div class="trend-score">89.1</div></div></div>
+              <div class="trend-item"><div class="trend-bg">🖤</div><div class="trend-overlay"><div class="trend-tag">Neo-Goth</div><div class="trend-score">82.5</div></div></div>
+              <div class="trend-item" style="height:80px;aspect-ratio:auto;display:flex;align-items:center;justify-content:center;background:var(--raised);font-family:var(--font-mono);font-size:9px;text-transform:uppercase;color:var(--muted);letter-spacing:0.15em;cursor:pointer;">
+                + 14 autres
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Activité récente</span>
+            </div>
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-dot" style="background:var(--gold)"></div>
+                <div>
+                  <div class="activity-text"><strong>Moodboard #47</strong> généré — Collection Capsule Printemps</div>
+                  <div class="activity-time">il y a 8 min</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot" style="background:var(--accent-teal)"></div>
+                <div>
+                  <div class="activity-text">Prédiction de stock <strong>recalculée</strong> — données météo Paris intégrées</div>
+                  <div class="activity-time">il y a 23 min</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot" style="background:var(--accent-rose)"></div>
+                <div>
+                  <div class="activity-text"><strong>Concierge IA</strong> — 7 demandes SAV traitées automatiquement</div>
+                  <div class="activity-time">il y a 1h</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot" style="background:var(--gold)"></div>
+                <div>
+                  <div class="activity-text">Try-On virtuel approuvé — <strong>Robe Lunel</strong> sur 4 morphologies</div>
+                  <div class="activity-time">il y a 2h</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Performance des ventes — 12 dernières semaines</span>
+            <span class="card-tag">Shopify Sync</span>
+          </div>
+          <div class="mini-chart" id="mainChart"></div>
+        </div>
+      </div>
+
+      <!-- TREND TO DESIGN -->
+      <div class="module" id="mod-trend">
+        <div class="section-title">Sélection des sources de tendances</div>
+        <div class="source-tags">
+          <div class="source-tag on" onclick="this.classList.toggle('on')">Instagram Reels</div>
+          <div class="source-tag on" onclick="this.classList.toggle('on')">TikTok Fashion</div>
+          <div class="source-tag" onclick="this.classList.toggle('on')">Pinterest</div>
+          <div class="source-tag" onclick="this.classList.toggle('on')">Vogue Runway</div>
+          <div class="source-tag" onclick="this.classList.toggle('on')">Street Style Tokyo</div>
+          <div class="source-tag" onclick="this.classList.toggle('on')">Google Trends</div>
+        </div>
+
+        <div class="prompt-builder" style="margin-top:20px">
+          <div class="prompt-label">Prompt généré automatiquement — Midjourney / Stable Diffusion</div>
+          <div class="prompt-display" id="promptDisplay">
+            <span id="promptText"></span><span class="prompt-cursor"></span>
+          </div>
+          <div class="slider-row">
+            <div class="slider-group">
+              <label>Luxe ↔ Streetwear</label>
+              <input type="range" min="0" max="100" value="70" oninput="updatePrompt()">
+              <div class="slider-val">Luxe contemporain</div>
+            </div>
+            <div class="slider-group">
+              <label>Minimalisme ↔ Maximalisme</label>
+              <input type="range" min="0" max="100" value="30" oninput="updatePrompt()">
+              <div class="slider-val">Épuré</div>
+            </div>
+            <div class="slider-group">
+              <label>Palette chromatique</label>
+              <input type="range" min="0" max="100" value="50" oninput="updatePrompt()">
+              <div class="slider-val">Neutres chauds</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title" style="margin-top:0">Moodboard généré — 10 min chrono</div>
+        <div class="moodboard">
+          <div class="mood-cell" style="background:#1a1510">🧥<div class="mood-gen">Régénérer</div></div>
+          <div class="mood-cell" style="background:#0f1a15">🌿<div class="mood-gen">Régénérer</div></div>
+          <div class="mood-cell" style="background:#1a1218">👗<div class="mood-gen">Régénérer</div></div>
+          <div class="mood-cell" style="background:#151510">✨<div class="mood-gen">Régénérer</div></div>
+          <div class="mood-cell" style="background:#0f1518">🧣<div class="mood-gen">Régénérer</div></div>
+          <div class="mood-cell" style="background:#1a1015">💎<div class="mood-gen">Régénérer</div></div>
+          <div class="mood-cell" style="background:#101a10">🌾<div class="mood-gen">Régénérer</div></div>
+          <div class="mood-cell" style="background:#18100f;cursor:pointer;border:1px dashed var(--border-active);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:0.15em;color:var(--muted)">+ Ajouter</div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end">
+          <button class="btn-ghost">Exporter PDF</button>
+          <button class="btn-primary" onclick="switchModule('studio', null)">→ Virtual Studio</button>
+        </div>
+      </div>
+
+      <!-- INVENTORY -->
+      <div class="module" id="mod-inventory">
+        <div class="section-title">Prédiction de volume par taille — Capsule Printemps 2026</div>
+        <div class="prediction-strip">
+          <div class="size-cell"><div class="size-label">XS</div><div class="size-volume">142</div><div class="size-trend">↑ +12%</div></div>
+          <div class="size-cell"><div class="size-label">S</div><div class="size-volume">387</div><div class="size-trend">↑ +8%</div></div>
+          <div class="size-cell"><div class="size-label">M</div><div class="size-volume">524</div><div class="size-trend">= stable</div></div>
+          <div class="size-cell"><div class="size-label">L</div><div class="size-volume">412</div><div class="size-trend">↑ +15%</div></div>
+          <div class="size-cell"><div class="size-label">XL</div><div class="size-volume">298</div><div class="size-trend">↑ +22%</div></div>
+          <div class="size-cell"><div class="size-label">XXL</div><div class="size-volume">167</div><div class="size-trend">↑ +18%</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Score de durabilité RSE</span>
+              <span class="card-tag">Auto-rapport</span>
+            </div>
+            <div class="eco-gauge">
+              <div class="gauge-ring">
+                <svg width="80" height="80" viewBox="0 0 80 80">
+                  <circle class="gauge-track" cx="40" cy="40" r="30"/>
+                  <circle class="gauge-fill" cx="40" cy="40" r="30" stroke-dasharray="188" stroke-dashoffset="30" id="gaugeFill"/>
+                </svg>
+                <div class="gauge-val">84%</div>
+              </div>
+              <div class="eco-metrics">
+                <div class="eco-row">
+                  <div class="eco-name">Surproduction</div>
+                  <div class="eco-bar-track"><div class="eco-bar-fill" style="width:0%"></div></div>
+                  <div class="eco-pct">0%</div>
+                </div>
+                <div class="eco-row">
+                  <div class="eco-name">Matières bio</div>
+                  <div class="eco-bar-track"><div class="eco-bar-fill" style="width:68%"></div></div>
+                  <div class="eco-pct">68%</div>
+                </div>
+                <div class="eco-row">
+                  <div class="eco-name">CO₂ logistique</div>
+                  <div class="eco-bar-track"><div class="eco-bar-fill" style="width:72%"></div></div>
+                  <div class="eco-pct">−72%</div>
+                </div>
+                <div class="eco-row">
+                  <div class="eco-name">Circuit court</div>
+                  <div class="eco-bar-track"><div class="eco-bar-fill" style="width:55%"></div></div>
+                  <div class="eco-pct">55%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Données contextuelles intégrées</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">Prévisions météo Paris</span>
+              <span class="stat-val">24°C moy.</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">Événements culturels</span>
+              <span class="stat-val">3 festivals</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">Soldes prévues</span>
+              <span class="stat-val">J −18</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">Confiance modèle</span>
+              <span class="stat-val gold">97.4%</span>
+            </div>
+            <div style="margin-top:16px">
+              <button class="btn-primary" style="width:100%">Générer rapport RSE PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIRTUAL STUDIO -->
+      <div class="module" id="mod-studio">
+        <div class="section-title">Configuration du Try-On virtuel</div>
+        <div class="studio-layout">
+          <!-- Upload -->
+          <div>
+            <div class="prompt-label" style="margin-bottom:10px">1. Photo flat lay prototype</div>
+            <div class="upload-zone" onclick="simulateUpload()">
+              <div class="upload-icon" id="uploadIcon">📤</div>
+              <div class="upload-text" id="uploadText">Déposer votre flat lay<br>JPG · PNG · TIFF</div>
+            </div>
+          </div>
+
+          <!-- Mannequins -->
+          <div>
+            <div class="prompt-label" style="margin-bottom:10px">2. Choisir les morphologies</div>
+            <div class="mannequin-grid">
+              <div class="mannequin-card selected" onclick="selectMannequin(this)">
+                <div class="mannequin-fig">🧍‍♀️</div>
+                <div class="mannequin-label">Standard<br>T.36 · 168cm</div>
+              </div>
+              <div class="mannequin-card" onclick="selectMannequin(this)">
+                <div class="mannequin-fig">🧍</div>
+                <div class="mannequin-label">Grande Taille<br>T.46 · 172cm</div>
+              </div>
+              <div class="mannequin-card" onclick="selectMannequin(this)">
+                <div class="mannequin-fig">🧍‍♀️</div>
+                <div class="mannequin-label">Petite<br>T.34 · 158cm</div>
+              </div>
+              <div class="mannequin-card" onclick="selectMannequin(this)">
+                <div class="mannequin-fig">🧍‍♂️</div>
+                <div class="mannequin-label">Homme<br>T.M · 180cm</div>
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <button class="btn-primary" style="width:100%" onclick="generateTryOn()">Générer le Try-On IA →</button>
+            </div>
+          </div>
+
+          <!-- Result -->
+          <div>
+            <div class="prompt-label" style="margin-bottom:10px">3. Résultat</div>
+            <div class="result-area" id="resultArea">
+              <div class="result-placeholder" id="resultPlaceholder">
+                <div class="result-icon">🪞</div>
+                <div class="result-text">Rendu IA<br>en attente</div>
+              </div>
+              <div class="loading-ring" id="loadingRing"></div>
+              <div id="resultContent" style="display:none;flex-direction:column;align-items:center;gap:12px">
+                <div style="font-size:64px;animation:fadeIn 0.5s ease">✨</div>
+                <div style="font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold)">Try-On généré</div>
+                <button class="btn-ghost" style="font-size:9px;padding:6px 12px">Approuver</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCIERGE -->
+      <div class="module" id="mod-concierge">
+        <div class="grid-2">
+          <div>
+            <div class="chat-container">
+              <div class="chat-header">
+                <div class="concierge-avatar">✦</div>
+                <div class="concierge-info">
+                  <div class="concierge-name">Aura Concierge</div>
+                  <div class="concierge-status">● En ligne · IA active</div>
+                </div>
+              </div>
+              <div class="chat-messages" id="chatMessages">
+                <div class="msg">
+                  <div class="msg-avatar" style="background:var(--gold-dim)">✦</div>
+                  <div class="msg-bubble">Bonjour ! Je suis votre assistant Aura. Puis-je vous aider à trouver votre taille idéale ou à gérer une demande de retour ?</div>
+                </div>
+                <div class="msg user">
+                  <div class="msg-avatar">👤</div>
+                  <div class="msg-bubble">Oui, je voudrais savoir quelle taille prendre. Je fais 172cm et 68kg, tour de poitrine 90cm.</div>
+                </div>
+                <div class="msg">
+                  <div class="msg-avatar" style="background:var(--gold-dim)">✦</div>
+                  <div class="msg-bubble">D'après vos mesures, je vous recommande une <strong>taille 38 (M)</strong> pour la coupe ajustée de notre nouvelle collection Lunel. Si vous préférez un port plus ample, la 40 sera parfaite. Souhaitez-vous que j'envoie les deux pour un essayage à domicile ?</div>
+                </div>
+              </div>
+              <div class="chat-input-row">
+                <input class="chat-input" id="chatInput" placeholder="Écrivez votre message..." onkeypress="if(event.key==='Enter')sendMsg()">
+                <button class="btn-primary" onclick="sendMsg()">Envoyer</button>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="height:fit-content">
+            <div class="card-header">
+              <span class="card-title">Métriques SAV</span>
+              <span class="card-tag">Live</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">Demandes traitées auj.</span>
+              <span class="stat-val">47</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">Résolution auto</span>
+              <span class="stat-val gold">94%</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">Taux de retour actuel</span>
+              <span class="stat-val">8%</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">Temps moyen résolution</span>
+              <span class="stat-val">1m 12s</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">Satisfaction client</span>
+              <span class="stat-val gold">4.8/5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USER FLOW -->
+      <div class="module" id="mod-userflow">
+        <div class="section-title">Parcours utilisateur — Lancement d'une collection capsule</div>
+        <div class="card" style="margin-bottom:20px">
+          <div class="flow-steps">
+            <div class="flow-step"><div class="flow-circle">1</div><div class="flow-label">Scan<br>Tendances</div><div class="flow-time">~2 min</div></div>
+            <div class="flow-step"><div class="flow-circle">2</div><div class="flow-label">Génération<br>Prompts IA</div><div class="flow-time">~1 min</div></div>
+            <div class="flow-step"><div class="flow-circle">3</div><div class="flow-label">Moodboard<br>Auto</div><div class="flow-time">~4 min</div></div>
+            <div class="flow-step"><div class="flow-circle">4</div><div class="flow-label">Try-On<br>Virtuel</div><div class="flow-time">~3 min</div></div>
+            <div class="flow-step"><div class="flow-circle">5</div><div class="flow-label">Prédiction<br>Stocks</div><div class="flow-time">~2 min</div></div>
+            <div class="flow-step"><div class="flow-circle">6</div><div class="flow-label">Rapport<br>RSE</div><div class="flow-time">~1 min</div></div>
+            <div class="flow-step"><div class="flow-circle">✓</div><div class="flow-label">Collection<br>Lancée</div><div class="flow-time">= 13 min</div></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Profil utilisateur ciblé</span></div>
+            <div class="stat-row"><span class="stat-key">Rôle principal</span><span class="stat-val" style="font-size:14px">Chef de Produit</span></div>
+            <div class="stat-row"><span class="stat-key">Rôle secondaire</span><span class="stat-val" style="font-size:14px">Directeur Artistique</span></div>
+            <div class="stat-row"><span class="stat-key">Gain de temps estimé</span><span class="stat-val gold">−94%</span></div>
+            <div class="stat-row"><span class="stat-key">Compétences IA requises</span><span class="stat-val" style="font-size:14px">Aucune</span></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Avant / Après Aura</span></div>
+            <div class="stat-row"><span class="stat-key">Moodboard manuel</span><span class="stat-val neg" style="font-size:14px;color:var(--accent-rose)">3–5 jours</span></div>
+            <div class="stat-row"><span class="stat-key">Avec Aura Trend-to-Design</span><span class="stat-val gold" style="font-size:14px">10 minutes</span></div>
+            <div class="stat-row"><span class="stat-key">Shooting photo physique</span><span class="stat-val neg" style="font-size:14px;color:var(--accent-rose)">2 500 € / jour</span></div>
+            <div class="stat-row"><span class="stat-key">Avec Virtual Studio</span><span class="stat-val gold" style="font-size:14px">0 € / illimité</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TECH STACK -->
+      <div class="module" id="mod-tech">
+        <div class="section-title">Architecture technique — Aura Fashion Suite</div>
+        <div class="grid-2" style="margin-bottom:20px">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Module Trend-to-Design</span><span class="card-tag">IA Générative</span></div>
+            <div class="stack-grid">
+              <div class="stack-item"><div class="stack-icon">🔍</div><div><div class="stack-name">Apify / RapidAPI</div><div class="stack-desc">Scraping TikTok · Instagram</div></div></div>
+              <div class="stack-item"><div class="stack-icon">🤖</div><div><div class="stack-name">OpenAI GPT-4o</div><div class="stack-desc">Analyse & génération prompts</div></div></div>
+              <div class="stack-item"><div class="stack-icon">🎨</div><div><div class="stack-name">Replicate API</div><div class="stack-desc">Stable Diffusion · SDXL</div></div></div>
+              <div class="stack-item"><div class="stack-icon">📊</div><div><div class="stack-name">Google Trends API</div><div class="stack-desc">Données de recherche temps réel</div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Module Smart Inventory</span><span class="card-tag">IA Prédictive</span></div>
+            <div class="stack-grid">
+              <div class="stack-item"><div class="stack-icon">🛍️</div><div><div class="stack-name">Shopify Admin API</div><div class="stack-desc">Historiques de ventes</div></div></div>
+              <div class="stack-item"><div class="stack-icon">🌤️</div><div><div class="stack-name">OpenWeather API</div><div class="stack-desc">Prévisions météo régionales</div></div></div>
+              <div class="stack-item"><div class="stack-icon">🧠</div><div><div class="stack-name">Prophet · scikit-learn</div><div class="stack-desc">Modèles de prévision de séries</div></div></div>
+              <div class="stack-item"><div class="stack-icon">📋</div><div><div class="stack-name">Notion / Airtable API</div><div class="stack-desc">Export rapports RSE</div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Module Virtual Studio</span><span class="card-tag">IA Image</span></div>
+            <div class="stack-grid">
+              <div class="stack-item"><div class="stack-icon">👗</div><div><div class="stack-name">IDM-VTON / Replicate</div><div class="stack-desc">Virtual Try-On diffusion</div></div></div>
+              <div class="stack-item"><div class="stack-icon">☁️</div><div><div class="stack-name">Cloudinary</div><div class="stack-desc">CDN images & transformations</div></div></div>
+              <div class="stack-item"><div class="stack-icon">🗄️</div><div><div class="stack-name">Supabase</div><div class="stack-desc">Stockage assets & metadata</div></div></div>
+              <div class="stack-item"><div class="stack-icon">⚡</div><div><div class="stack-name">Next.js 14 · Vercel</div><div class="stack-desc">Frontend · Edge functions</div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Module Sales Concierge</span><span class="card-tag">IA Conversationnelle</span></div>
+            <div class="stack-grid">
+              <div class="stack-item"><div class="stack-icon">💬</div><div><div class="stack-name">Claude Sonnet API</div><div class="stack-desc">Moteur conversationnel SAV</div></div></div>
+              <div class="stack-item"><div class="stack-icon">📏</div><div><div class="stack-name">Size Recommendation ML</div><div class="stack-desc">Modèle propriétaire mesures</div></div></div>
+              <div class="stack-item"><div class="stack-icon">📦</div><div><div class="stack-name">Gorgias / Zendesk</div><div class="stack-desc">Intégration ticketing SAV</div></div></div>
+              <div class="stack-item"><div class="stack-icon">🔐</div><div><div class="stack-name">Auth0 · Stripe</div><div class="stack-desc">Auth SaaS · Facturation</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </main>
+</div>
+
+<script>
+  const titles = {
+    dashboard: 'Vue d\'ensemble',
+    trend: 'Trend-to-Design — IA Générative',
+    inventory: 'Smart Inventory & Eco-Sync',
+    studio: 'Virtual Studio — Try-On IA',
+    concierge: 'Sales Concierge — IA Conversationnelle',
+    userflow: 'User Flow — Chef de Produit',
+    tech: 'Stack Technique'
+  };
+
+  function switchModule(id, navEl) {
+    document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+    document.getElementById('mod-' + id).classList.add('active');
+    document.getElementById('headerTitle').textContent = titles[id] || id;
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    if (navEl) navEl.classList.add('active');
+  }
+
+  // Build bar chart
+  const chartData = [42,55,48,70,65,80,74,88,92,85,96,100];
+  const chart = document.getElementById('mainChart');
+  if (chart) {
+    chartData.forEach((v, i) => {
+      const bar = document.createElement('div');
+      bar.className = 'bar' + (i === chartData.length-1 ? ' highlight' : '');
+      bar.style.height = v + '%';
+      chart.appendChild(bar);
+    });
+  }
+
+  // Prompt typewriter
+  const prompts = [
+    'a high fashion editorial photograph, quiet luxury aesthetic, neutral warm tones, botanical textile patterns, soft linen fabric, minimalist tailoring, natural light, Paris 2026, --ar 4:5 --style raw --q 2',
+    'fashion collection moodboard, neo-botanical prints, sustainable fabrics, earthy terracotta palette, structured silhouettes, ethereal atmosphere, cinematic lighting --v 6.1 --ar 3:4'
+  ];
+  let pIdx = 0, cIdx = 0;
+  const pEl = document.getElementById('promptText');
+  function typePrompt() {
+    if (!pEl) return;
+    const txt = prompts[pIdx];
+    if (cIdx <= txt.length) {
+      pEl.textContent = txt.slice(0, cIdx++);
+      setTimeout(typePrompt, 28);
+    } else {
+      setTimeout(() => {
+        cIdx = 0; pIdx = (pIdx + 1) % prompts.length;
+        pEl.textContent = '';
+        typePrompt();
+      }, 3000);
+    }
+  }
+  setTimeout(typePrompt, 800);
+
+  function updatePrompt() { /* sliders update UI */ }
+
+  // Mannequin select
+  function selectMannequin(el) {
+    document.querySelectorAll('.mannequin-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // Upload simulate
+  function simulateUpload() {
+    const icon = document.getElementById('uploadIcon');
+    const txt = document.getElementById('uploadText');
+    icon.textContent = '✅';
+    txt.textContent = 'flat-lay-prototype-v3.png\n• Chargé avec succès';
+  }
+
+  // Try-On generate
+  function generateTryOn() {
+    const placeholder = document.getElementById('resultPlaceholder');
+    const ring = document.getElementById('loadingRing');
+    const content = document.getElementById('resultContent');
+    placeholder.style.display = 'none';
+    ring.style.display = 'block';
+    setTimeout(() => {
+      ring.style.display = 'none';
+      content.style.display = 'flex';
+    }, 2200);
+  }
+
+  // Chat
+  const replies = [
+    "Je comprends parfaitement. Je vais initier le processus de retour pour votre commande. Vous recevrez une étiquette prépayée sous 2 minutes.",
+    "Excellente question ! Pour cette pièce en lin, nous recommandons de prendre une taille au-dessus si vous préférez un port décontracté.",
+    "Notre collection capsule Lunel est disponible en livraison express 24h. Souhaitez-vous que je vous envoie le lien direct ?"
+  ];
+  let rIdx = 0;
+  function sendMsg() {
+    const input = document.getElementById('chatInput');
+    const msgs = document.getElementById('chatMessages');
+    if (!input.value.trim()) return;
+    const userMsg = document.createElement('div');
+    userMsg.className = 'msg user';
+    userMsg.innerHTML = `<div class="msg-avatar">👤</div><div class="msg-bubble">${input.value}</div>`;
+    msgs.appendChild(userMsg);
+    input.value = '';
+    msgs.scrollTop = msgs.scrollHeight;
+    setTimeout(() => {
+      const aiMsg = document.createElement('div');
+      aiMsg.className = 'msg';
+      aiMsg.innerHTML = `<div class="msg-avatar" style="background:var(--gold-dim)">✦</div><div class="msg-bubble">${replies[rIdx % replies.length]}</div>`;
+      msgs.appendChild(aiMsg);
+      msgs.scrollTop = msgs.scrollHeight;
+      rIdx++;
+    }, 900);
+  }
+
+  function showNotif() {
+    alert('Aura · 3 alertes\n\n• Tendance "Quiet Lux" en hausse de 34% cette semaine\n• Stock taille XL : réapprovisionnement recommandé sous 5 jours\n• 7 demandes SAV traitées — taux de satisfaction 4.9/5');
+  }
+</script>
+</body>
+</html>
